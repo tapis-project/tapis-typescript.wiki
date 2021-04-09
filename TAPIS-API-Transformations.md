@@ -34,6 +34,18 @@ No changes
 - Schema `NewCollectionItem` renamed to `ReqCreateInCollection`
 - **Removed type restrictions from Schema `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties.value`. The generator does not properly create types that observe `oneOf`.**
 
+## Streams
+
+- `/v3/streams/hello`, `/v3/streams/ready` and `/v3/streams/healthcheck` set tag to `Health`
+- Schema `NewProject` renamed to `ReqCreateProject`
+- Schema `NewInstrument` renamed to `ReqCreateInstrument`
+- Schema `NewSite` renamed to `ReqCreateSite`
+- Schema `NewVariable` renamed to `ReqCreateVariable`
+- Schema `NewMeasurement` renamed to `ReqCreateMeasurement`
+- Schema `NewOntology` renamed to `ReqAddOntology`
+- Schema `NewChannel` renamed to `ReqCreateChannel`
+- Schema `NewTemplate` renamed to `ReqCreateTemplate`
+
 ## Systems
 
 No changes
