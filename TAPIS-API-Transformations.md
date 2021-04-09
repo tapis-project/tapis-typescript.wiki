@@ -28,6 +28,13 @@ No changes
 - prepend all paths with `/v3`
 - Remove `v3` at end of server url
 
+## PGRest
+
+This does not generate a valid API, due to `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties`. The generator does not evaluate the `oneOf` properly.
+
+- Schema `NewTable` renamed to `ReqCreateTable`
+- Schema `NewCollectionItem` renamed to `ReqCreateInCollection`
+
 ## Systems
 
 No changes
