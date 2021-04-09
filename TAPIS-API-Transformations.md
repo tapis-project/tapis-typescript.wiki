@@ -30,10 +30,9 @@ No changes
 
 ## PGRest
 
-This does not generate a valid API, due to `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties`. The generator does not evaluate the `oneOf` properly.
-
 - Schema `NewTable` renamed to `ReqCreateTable`
 - Schema `NewCollectionItem` renamed to `ReqCreateInCollection`
+- **Removed type restrictions from Schema `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties.value`. The generator does not properly create types that observe `oneOf`.**
 
 ## Systems
 
