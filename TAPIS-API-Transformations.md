@@ -22,6 +22,12 @@ The following transformations are applied to the original TAPIS OpenAPI spec for
 
 No changes
 
+## Jobs
+
+- `/jobs/ready`, `/jobs/hello`, `/jobs/healthcheck` set tag to `Health`
+- prepend all paths with `/v3`
+- Remove `v3` at end of server url
+
 ## Systems
 
 No changes
