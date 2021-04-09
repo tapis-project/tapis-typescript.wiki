@@ -56,3 +56,9 @@ No changes
 - Schema `NewLDAP` renamed to `ReqCreateLdap`
 - Schema `NewTenant` renamed to `ReqCreateTenant`
 - Schema `NewSite` renamed to `ReqCreateSite`
+
+## Tokens
+
+- Schema `NewTokenRequest` renamed to `ReqCreateToken`
+- Schema `NewTokenResponse` renamed to `Token`
+- Schema `RefreshTokenRequest` renamed to `ReqRefreshToken`
