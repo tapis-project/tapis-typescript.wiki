@@ -22,6 +22,10 @@ The following transformations are applied to the original TAPIS OpenAPI spec for
 
 No changes
 
+## Meta
+
+- All paths prefixed with `/v3`
+
 ## Jobs
 
 - `/jobs/ready`, `/jobs/hello`, `/jobs/healthcheck` set tag to `Health`
@@ -33,6 +37,10 @@ No changes
 - Schema `NewTable` renamed to `ReqCreateTable`
 - Schema `NewCollectionItem` renamed to `ReqCreateInCollection`
 - **Removed type restrictions from Schema `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties.value`. The generator does not properly create types that observe `oneOf`.**
+
+## SK
+
+No changes
 
 ## Streams
 
