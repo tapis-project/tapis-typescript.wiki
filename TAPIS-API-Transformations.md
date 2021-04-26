@@ -8,6 +8,7 @@ The following transformations are applied to the original TAPIS OpenAPI spec for
 - Schema `NewAlias` renamed to `ReqCreateAlias`
 - Schema `NewActor` renamed to `ReqCreateActor`
 - Schema `NewActorNonce` renamed to `ReqCreateNonce`
+- Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
 ## Apps
 
@@ -17,6 +18,7 @@ The following transformations are applied to the original TAPIS OpenAPI spec for
 
 - Schema `NewClient` renamed to `ReqCreateClient`
 - Schema `NewToken` renamed to `ReqCreateToken`
+- Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
 ## Files
 
@@ -37,6 +39,7 @@ No changes
 - Schema `NewTable` renamed to `ReqCreateTable`
 - Schema `NewCollectionItem` renamed to `ReqCreateInCollection`
 - **Removed type restrictions from Schema `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties.value`. The generator does not properly create types that observe `oneOf`.**
+- Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
 ## SK
 
@@ -53,6 +56,7 @@ No changes
 - Schema `NewOntology` renamed to `ReqAddOntology`
 - Schema `NewChannel` renamed to `ReqCreateChannel`
 - Schema `NewTemplate` renamed to `ReqCreateTemplate`
+- Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
 ## Systems
 
@@ -64,9 +68,11 @@ No changes
 - Schema `NewLDAP` renamed to `ReqCreateLdap`
 - Schema `NewTenant` renamed to `ReqCreateTenant`
 - Schema `NewSite` renamed to `ReqCreateSite`
+- Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
 ## Tokens
 
 - Schema `NewTokenRequest` renamed to `ReqCreateToken`
 - Schema `NewTokenResponse` renamed to `Token`
 - Schema `RefreshTokenRequest` renamed to `ReqRefreshToken`
+- Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
