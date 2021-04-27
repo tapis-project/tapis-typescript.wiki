@@ -18,7 +18,7 @@ The following transformations are applied to the original TAPIS OpenAPI spec for
 
 - Schema `NewClient` renamed to `ReqCreateClient`
 - Schema `NewToken` renamed to `ReqCreateToken`
-- *The response schema for `/v3/oauth2/tokens` has been altered to match the actual API end point. The schema is modeled on the `Tokens` service `NewTokenResponse` and `NewAccessTokenResponse` schemas.*
+- **The response schema for `/v3/oauth2/tokens` has been altered to match the actual API end point. The schema is modeled on the `Tokens` service `NewTokenResponse` and `NewAccessTokenResponse` schemas.**
 - Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
 ## Files
