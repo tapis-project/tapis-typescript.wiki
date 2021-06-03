@@ -41,3 +41,9 @@ The service can now be enabled in the [`index.ts` file in `tapis-typescript`](ht
 ## 3. Write unit tests
 
 Basic tests need to be added to [`tapis-typescript.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/tests/tapis-typescript.spec.ts). These tests only confirm that the service can be successfully imported into `tapis-typescript`, and that each of the APIs within the service are present. To see an example of this, refer to [commit eb52159](https://github.com/tapis-project/tapis-typescript/commit/eb521593a04dc81f687827ea06abc979c33e3326).
+
+## 4. Write end to end tests
+
+This is perhaps the most complicated step in publishing a service. E2E tests insure that the generated API performs as expected.
+
+**If there are any issues that arise due to OpenAPI spec problems, those should be identified here and fixed before publishing.**
