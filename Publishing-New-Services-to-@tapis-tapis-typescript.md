@@ -31,4 +31,4 @@ Next, add the service to [`package.json` in the `tapis-typescript` directory](ht
   ...
 ```
 
-Finally, inside the `tapis-typescript` directory run `npm install`. This should update the [`package-lock.json`] file. You can see an example of the results of this step in [commit 0378b41](https://github.com/tapis-project/tapis-typescript/commit/0378b4109d3bf90ac8b881e73854862050983d7a).
+Finally, inside the `tapis-typescript` directory run `npm install`. This should update the [`package-lock.json`] file. You can see an example of the results of this step in [commit 4e65c40](https://github.com/tapis-project/tapis-typescript/commit/4e65c40f92144af3dce312a270469982c027f18c).
