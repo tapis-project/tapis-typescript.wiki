@@ -47,3 +47,9 @@ Basic tests need to be added to [`tapis-typescript.spec.ts`](https://github.com/
 This is perhaps the most complicated step in publishing a service. E2E tests insure that the generated API performs as expected.
 
 **If there are any issues that arise due to OpenAPI spec problems, those should be identified here and fixed before publishing.**
+
+### Set up E2E testing environment
+
+The `tapis-typescript` directory has a sample end to end environment file called [`e2e.env.sample`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/e2e.env.sample). This should be copied to a file called `e2e.env` in the same directory. This file is ignored by git and will not be committed. The settings should be altered to use a known, working test tenant and user account. (The `https://dev.develop.tapis.io` tenant is only accessible by VPN.)
+
+Once you have configured this file, make sure that existing E2E tests pass by running `npm run e2e` in the `tapis-typescript` directory.
