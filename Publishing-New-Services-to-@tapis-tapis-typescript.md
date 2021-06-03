@@ -52,4 +52,8 @@ This is perhaps the most complicated step in publishing a service. E2E tests ins
 
 The `tapis-typescript` directory has a sample end to end environment file called [`e2e.env.sample`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/e2e.env.sample). This should be copied to a file called `e2e.env` in the same directory. This file is ignored by git and will not be committed. The settings should be altered to use a known, working test tenant and user account. (The `https://dev.develop.tapis.io` tenant is only accessible by VPN.)
 
-Once you have configured this file, make sure that existing E2E tests pass by running `npm run e2e` in the `tapis-typescript` directory.
+Once you have configured this file, make sure that existing E2E tests pass by running `npm run e2e` in the `tapis-typescript` directory. All tests should pass.
+
+### Create a new E2E test for the service
+
+Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript/e2e). New tests can be patterned from [`systems.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/e2e/systems.spec.ts). These tests should at a minimum perform retrieval operations.
