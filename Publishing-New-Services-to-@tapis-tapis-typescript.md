@@ -7,13 +7,13 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 0. Create an issue and branch
 1. Add the package to `@tapis/tapis-typescript` via file reference
 2. Add the service to `@tapis/tapis-typescript`
-2. Write unit tests
-3. Write end to end tests
-4. Write sample code
-5. Prepare the service for publication
-6. Publish the service to npm
-7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
-8. Publish `@tapis/tapis-typescript`
+3. Write unit tests
+4. Write end to end tests
+5. Write sample code
+6. Prepare the service for publication
+7. Publish the service to npm
+8. Change the `@tapis/tapis-typescript` file reference to an npm package reference
+9. Publish `@tapis/tapis-typescript`
 
 ## 1. Add the package to `@tapis/tapis-typescript` via file reference
 
@@ -37,3 +37,7 @@ Finally, inside the `tapis-typescript` directory run `npm install`. This should 
 ## 2. Add the service to `@tapis/tapis-typescript`
 
 The service can now be enabled in the [`index.ts` file in `tapis-typescript`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/src/index.ts). You can see how to do this in [commit 9de9e42](https://github.com/tapis-project/tapis-typescript/commit/9de9e42edc53e93c3df24e432b63f3ecef4c692f).
+
+## 3. Write unit tests
+
+Basic tests need to be added to [`tapis-typescript.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/tests/tapis-typescript.spec.ts). These tests only confirm that the service can be successfully imported into `tapis-typescript`, and that each of the APIs within the service are present. To see an example of this, refer to [commit eb52159](https://github.com/tapis-project/tapis-typescript/commit/eb521593a04dc81f687827ea06abc979c33e3326).
