@@ -6,6 +6,7 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 
 0. Create an issue and branch
 1. Add the package to `@tapis/tapis-typescript` via file reference
+2. Add the service to `@tapis/tapis-typescript`
 2. Write unit tests
 3. Write end to end tests
 4. Write sample code
@@ -32,3 +33,7 @@ Next, add the service to [`package.json` in the `tapis-typescript` directory](ht
 ```
 
 Finally, inside the `tapis-typescript` directory run `npm install`. This should update the [`package-lock.json`] file. You can see an example of the results of this step in [commit 4e65c40](https://github.com/tapis-project/tapis-typescript/commit/4e65c40f92144af3dce312a270469982c027f18c).
+
+## 2. Add the service to `@tapis/tapis-typescript`
+
+The service can now be enabled in the [`index.ts` file in `tapis-typescript`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/src/index.ts). You can see how to do this in [commit 9de9e42](https://github.com/tapis-project/tapis-typescript/commit/9de9e42edc53e93c3df24e432b63f3ecef4c692f).
