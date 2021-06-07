@@ -56,4 +56,4 @@ Once you have configured this file, make sure that existing E2E tests pass by ru
 
 ### Create a new E2E test for the service
 
-Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript/e2e). New tests can be patterned from [`systems.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/e2e/systems.spec.ts). These tests should at a minimum perform retrieval operations.
+Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript/e2e). New tests can be patterned from this [commit of `files.spec.ts`](https://github.com/tapis-project/tapis-typescript/commit/77f938dfb64f2dc6af6a265ef35949daf6acc56b). These tests should at a minimum perform retrieval operations.
