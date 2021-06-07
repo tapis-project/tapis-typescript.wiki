@@ -40,7 +40,7 @@ The service can now be enabled in the [`index.ts` file in `tapis-typescript`](ht
 
 ## 3. Write unit tests
 
-Basic tests need to be added to [`tapis-typescript.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/tests/tapis-typescript.spec.ts). These tests only confirm that the service can be successfully imported into `tapis-typescript`, and that each of the APIs within the service are present. To see an example of this, refer to [commit eb52159](https://github.com/tapis-project/tapis-typescript/commit/eb521593a04dc81f687827ea06abc979c33e3326).
+Basic tests need to be added to [`tapis-typescript.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/tests/tapis-typescript.spec.ts). These tests only confirm that the service can be successfully imported into `tapis-typescript`, and that each of the APIs within the service are present. To run them, run `npm run test` from within the [`tapis-typescript`](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript) subdirectory. To see an example of this, refer to [commit eb52159](https://github.com/tapis-project/tapis-typescript/commit/eb521593a04dc81f687827ea06abc979c33e3326).
 
 ## 4. Write end to end tests
 
