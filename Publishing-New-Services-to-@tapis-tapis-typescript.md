@@ -56,4 +56,7 @@ Once you have configured this file, make sure that existing E2E tests pass by ru
 
 ### Create a new E2E test for the service
 
-Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript/e2e). New tests can be patterned from this [commit of `files.spec.ts`](https://github.com/tapis-project/tapis-typescript/commit/77f938dfb64f2dc6af6a265ef35949daf6acc56b). These tests should at a minimum perform retrieval operations.
+Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript/e2e). New tests can be patterned from this [commit of `files.spec.ts`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490). These tests should at a minimum perform retrieval operations. A few things to note about the tests:
+
+- The [`before`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR16) test hook allows the entire set of tests to acquire a TAPIS token asynchronously and configure the API to use the token
+- The [`try catch`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR39) block that wraps the tests allows any API errors to be caught and asynchronously decoded and output before being rethrown. If the error is not decoded, Jest will print `Error: the response {"size":0,"timeout":0} was thrown, throw an Error :)` instead of the API error response
