@@ -14,6 +14,7 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
 8. Publish `@tapis/tapis-typescript`
 9. Write sample code
+10. Make a PR request
 
 
 ## 1. Add the package to `@tapis/tapis-typescript` via file reference
@@ -90,3 +91,26 @@ You can now replace the temporary `file:` package reference for your service in 
 **This is not reversible.** 
 
 Publish the `@tapis/tapis-typescript` rollup package by running `npm publish --access public` from within the [`tapis-typescript` subdirectory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript). You can view your [new published version on `npmjs.org`](https://www.npmjs.com/package/@tapis/tapis-typescript/v/0.0.5).
+
+## 9. Write sample code
+
+The [`example`](https://github.com/tapis-project/tapis-typescript/tree/main/example) directory contains an example node project that uses `@tapis/tapis-typescript`. It must be updated to include sample code of your service.
+
+### Update the `@tapis/tapis-typescript` version
+
+Change the version of `@tapis/tapis-typescript` in [`example/package.json`](https://github.com/tapis-project/tapis-typescript/commit/df493baf23fbcb78950e4cbdf1506b5adc7379b1#diff-a593fc14fdef41aaf092f774b92cb74bafeda3e9559f8ae4762374bf4af80c92L15) to your  newly published version of `@tapis/tapis-typescript`. Then run `npm install` to update the `package-lock.json` file. Commit and push these updates.
+
+### Create a new service example
+
+Add [example code](https://github.com/tapis-project/tapis-typescript/blob/task/TTS-13-publish-files-service/example/src/files.ts) for the new service. The code should perform a basic listing operation and will most likely look very similar to the end to end test for the service.
+
+### Add an `npm run` command for your service
+
+Add a new `npm run` command for the service in [`example/package.json](https://github.com/tapis-project/tapis-typescript/blob/main/example/package.json). An example can be found in [commmit 4ffbf04 line 10](https://github.com/tapis-project/tapis-typescript/commit/4ffbf0482d0b92fff0dbe5b3035da9bb8cbda741#diff-a593fc14fdef41aaf092f774b92cb74bafeda3e9559f8ae4762374bf4af80c92R10). To run your example, run the following:
+
+- `npm run build` to rebuild the `dist` folder (which is .gitignored)
+- `npm run <service>` to run the compiled example code
+
+## 10. Make a PR request
+
+Make a PR request for your new service branch. A reviewer should be able to pull your branch and run unit tests, e2e tests and example code.
