@@ -74,3 +74,7 @@ All services should start at version `0.0.1`. This is done by setting the versio
 
 Rather than editing the `package.json` for a service manually, please use the `generate.sh` script for a specific service. This will run the `openapi-generator-cli` for that service. For example, to generate a the `@tapis/tapis-typescript-files` service, run `generate.sh files`. To see the effects of the script, reference [commit b522f6c
 ](https://github.com/tapis-project/tapis-typescript/commit/b522f6c04751c95b80738d0c82b19ba7702e0f31)
+
+## 6. Publish the service to npm
+
+**This is not reversible.** You can publish the individual service by going into its subdirectory in [`gen`](https://github.com/tapis-project/tapis-typescript/tree/main/gen) folder and running `npm publish --access public`. This will publish the service's package to NPM. You can see an example of the [published Files service on NPM](https://www.npmjs.com/package/@tapis/tapis-typescript-files).
