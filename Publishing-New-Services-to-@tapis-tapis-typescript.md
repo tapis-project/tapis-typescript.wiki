@@ -9,11 +9,12 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 2. Add the service to `@tapis/tapis-typescript`
 3. Write unit tests
 4. Write end to end tests
-5. Write sample code
-6. Prepare the service for publication
-7. Publish the service to npm
-8. Change the `@tapis/tapis-typescript` file reference to an npm package reference
-9. Publish `@tapis/tapis-typescript`
+5. Prepare the service for publication
+6. Publish the service to npm
+7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
+8. Publish `@tapis/tapis-typescript`
+9. Write sample code
+
 
 ## 1. Add the package to `@tapis/tapis-typescript` via file reference
 
@@ -60,3 +61,5 @@ Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.c
 
 - The [`before`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR16) test hook allows the entire set of tests to acquire a TAPIS token asynchronously and configure the API to use the token
 - The [`try catch`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR39) block that wraps the tests allows any API errors to be caught and asynchronously decoded and output before being rethrown. If the error is not decoded, Jest will print `Error: the response {"size":0,"timeout":0} was thrown, throw an Error :)` instead of the API error response
+
+## 5. Prepare the service for publication
