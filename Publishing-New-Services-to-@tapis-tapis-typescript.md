@@ -63,3 +63,14 @@ Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.c
 - The [`try catch`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR39) block that wraps the tests allows any API errors to be caught and asynchronously decoded and output before being rethrown. If the error is not decoded, Jest will print `Error: the response {"size":0,"timeout":0} was thrown, throw an Error :)` instead of the API error response
 
 ## 5. Prepare the service for publication
+
+Before publishing the service, the version number in the generator configuration must be set and then the service must be re-generated.
+
+### Setting the Generator Configuration Version Number
+
+All services should start at version `0.0.1`. This is done by setting the version number in the corresponding [`configs` file](https://github.com/tapis-project/tapis-typescript/tree/main/configs). **NPM does not allow republishing of a previously published version, nor does it allow reducing version numbers**.
+
+### Regenerating the Service
+
+Rather than editing the `package.json` for a service manually, please use the `generate.sh` script for a specific service. This will run the `openapi-generator-cli` for that service. For example, to generate a the `@tapis/tapis-typescript-files` service, run `generate.sh files`. To see the effects of the script, reference [commit b522f6c
+](https://github.com/tapis-project/tapis-typescript/commit/b522f6c04751c95b80738d0c82b19ba7702e0f31)
