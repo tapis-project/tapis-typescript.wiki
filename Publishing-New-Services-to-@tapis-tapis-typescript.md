@@ -77,8 +77,16 @@ Rather than editing the `package.json` for a service manually, please use the `g
 
 ## 6. Publish the service to npm
 
-**This is not reversible.** You can publish the individual service by going into its subdirectory in [`gen`](https://github.com/tapis-project/tapis-typescript/tree/main/gen) folder and running `npm publish --access public`. This will publish the service's package to NPM. You can see an example of the [published Files service on NPM](https://www.npmjs.com/package/@tapis/tapis-typescript-files).
+**This is not reversible.** 
+
+You can publish the individual service by going into its subdirectory in [`gen`](https://github.com/tapis-project/tapis-typescript/tree/main/gen) folder and running `npm publish --access public`. This will publish the service's package to NPM. You can see an example of the [published Files service on NPM](https://www.npmjs.com/package/@tapis/tapis-typescript-files).
 
 ## 7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
 
 You can now replace the temporary `file:` package reference for your service in the [`tapis-typescript/package.json`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/package.json) file to a matching version number. (See [commit 37e7dfd line 30](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL30)) In addition, you should bump up the version of the `@tapis/tapis-typescript` package. (See [commit 37e7dfd line 3](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL3)) Finally, run `npm install` to update its `package-lock.json`. When all of these steps have done, you can push this commit to Github. 
+
+## 8. Publish `@tapis/tapis-typescript`
+
+**This is not reversible.** 
+
+Publish the `@tapis/tapis-typescript` rollup package by running `npm publish --access public` from within the [`tapis-typescript` subdirectory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript). You can view your [new published version on `npmjs.org`](https://www.npmjs.com/package/@tapis/tapis-typescript/v/0.0.5).
