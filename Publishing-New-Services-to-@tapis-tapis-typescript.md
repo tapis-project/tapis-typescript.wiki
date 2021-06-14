@@ -82,7 +82,11 @@ You can publish the individual service by going into its subdirectory in [`gen`]
 
 ## 7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
 
-You can now replace the temporary `file:` package reference for your service in the [`tapis-typescript/package.json`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/package.json) file to a matching version number. (See [commit 37e7dfd line 30](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL30)) In addition, you should bump up the version of the `@tapis/tapis-typescript` package. (See [commit 37e7dfd line 3](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL3)) Finally, run `npm install` to update its `package-lock.json`. When all of these steps have done, you can push this commit to Github. 
+You can now replace the temporary `file:` package reference for your service in the [`tapis-typescript/package.json`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/package.json) file to a matching version number. (See [commit 37e7dfd line 30](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL30)) In addition, you should bump up the version of the `@tapis/tapis-typescript` package. (See [commit 37e7dfd line 3](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL3)) 
+
+**Re-Run your tests**
+
+Finally, run `npm install` to update its `package-lock.json`. When all of these steps have done, you can push this commit to Github. 
 
 ## 8. Publish `@tapis/tapis-typescript`
 
