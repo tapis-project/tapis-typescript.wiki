@@ -3,19 +3,29 @@
 Currently, services such as `@tapis/tapis-typescript-systems` must be published individually before they can be included in the main `@tapis/tapis-typescript` npm package. This document describes a general workflow for this process:
 
 0. Create an issue and branch
-1. Add the package to `@tapis/tapis-typescript` via file reference
-2. Add the service to `@tapis/tapis-typescript`
-3. Write unit tests
-4. Write end to end tests
-5. Prepare the service for publication
-6. Publish the service to npm
-7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
-8. Publish `@tapis/tapis-typescript`
-9. Write sample code
-10. Make a PR request
+1. Update the OpenAPI spec and service
+2. Add the package to `@tapis/tapis-typescript` via file reference
+3. Add the service to `@tapis/tapis-typescript`
+4. Write unit tests
+5. Write end to end tests
+6. Prepare the service for publication
+7. Publish the service to npm
+8. Change the `@tapis/tapis-typescript` file reference to an npm package reference
+9. Publish `@tapis/tapis-typescript`
+10. Write sample code
+11. Make a PR request
 
 
-## 1. Add the package to `@tapis/tapis-typescript` via file reference
+## 1. Update the OpenAPI spec and service
+
+The OpenAPI spec for each service is frequently updated. To insure that the generated service confirms to the latest spec, please do the following:
+
+- Copy of the contents of the API spec file from [the live docs](https://tapis-project.github.io/live-docs/) to the corresponding file in the [`tapis_openapi`](https://github.com/tapis-project/tapis-typescript/tree/main/tapis_openapi) directory. **Do not rename the file**. The service specification must be in the `<service_name>.yml` file.
+- Run the generator with `./generate.sh <service_name>`
+- Commit these changes to the repo
+- Rebuild the services locally for development with `./build-services.sh`. The built services will not be committed to the repo, but are important for developing unit tests, integration tests and example code.
+
+## 2. Add the package to `@tapis/tapis-typescript` via file reference
 
 First, make sure that the service is built locally. You can run `./build-services.sh` to recursively build all services locally, or within the service directory you can run `npm run build` to selectively build it. This will create a `dist` folder within the service. `dist` folders are automatically ignored for checkin.
 
@@ -34,15 +44,15 @@ Next, add the service to [`package.json` in the `tapis-typescript` directory](ht
 
 Finally, inside the `tapis-typescript` directory run `npm install`. This should update the [`package-lock.json`] file. You can see an example of the results of this step in [commit 4e65c40](https://github.com/tapis-project/tapis-typescript/commit/4e65c40f92144af3dce312a270469982c027f18c).
 
-## 2. Add the service to `@tapis/tapis-typescript`
+## 3. Add the service to `@tapis/tapis-typescript`
 
 The service can now be enabled in the [`index.ts` file in `tapis-typescript`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/src/index.ts). You can see how to do this in [commit 9de9e42](https://github.com/tapis-project/tapis-typescript/commit/9de9e42edc53e93c3df24e432b63f3ecef4c692f).
 
-## 3. Write unit tests
+## 4. Write unit tests
 
 Basic tests need to be added to [`tapis-typescript.spec.ts`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/tests/tapis-typescript.spec.ts). These tests only confirm that the service can be successfully imported into `tapis-typescript`, and that each of the APIs within the service are present. To run them, run `npm run test` from within the [`tapis-typescript`](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript) subdirectory. To see an example of this, refer to [commit eb52159](https://github.com/tapis-project/tapis-typescript/commit/eb521593a04dc81f687827ea06abc979c33e3326).
 
-## 4. Write end to end tests
+## 5. Write end to end tests
 
 This is perhaps the most complicated step in publishing a service. E2E tests insure that the generated API performs as expected.
 
@@ -61,7 +71,7 @@ Create a new E2E test in the [`tapis-typescript/e2e` directory](https://github.c
 - The [`before`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR16) test hook allows the entire set of tests to acquire a TAPIS token asynchronously and configure the API to use the token
 - The [`try catch`](https://github.com/tapis-project/tapis-typescript/commit/1a4eb4fe95f2a146698763fb30bfcbc9855eb490#diff-f51c4ccbafdc83c247fddb93123cb88719ffa7f69ab5ef48e3c65b693ef2dd5eR39) block that wraps the tests allows any API errors to be caught and asynchronously decoded and output before being rethrown. If the error is not decoded, Jest will print `Error: the response {"size":0,"timeout":0} was thrown, throw an Error :)` instead of the API error response
 
-## 5. Prepare the service for publication
+## 6. Prepare the service for publication
 
 Before publishing the service, the version number in the generator configuration must be set and then the service must be re-generated.
 
@@ -74,13 +84,13 @@ All services should start at version `0.0.1`. This is done by setting the versio
 Rather than editing the `package.json` for a service manually, please use the `generate.sh` script for a specific service. This will run the `openapi-generator-cli` for that service. For example, to generate a the `@tapis/tapis-typescript-files` service, run `generate.sh files`. To see the effects of the script, reference [commit b522f6c
 ](https://github.com/tapis-project/tapis-typescript/commit/b522f6c04751c95b80738d0c82b19ba7702e0f31)
 
-## 6. Publish the service to npm
+## 7. Publish the service to npm
 
 **This is not reversible.** 
 
 You can publish the individual service by going into its subdirectory in [`gen`](https://github.com/tapis-project/tapis-typescript/tree/main/gen) folder and running `npm publish --access public`. This will publish the service's package to NPM. You can see an example of the [published Files service on NPM](https://www.npmjs.com/package/@tapis/tapis-typescript-files).
 
-## 7. Change the `@tapis/tapis-typescript` file reference to an npm package reference
+## 8. Change the `@tapis/tapis-typescript` file reference to an npm package reference
 
 You can now replace the temporary `file:` package reference for your service in the [`tapis-typescript/package.json`](https://github.com/tapis-project/tapis-typescript/blob/main/tapis-typescript/package.json) file to a matching version number. (See [commit 37e7dfd line 30](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL30)) In addition, you should bump up the version of the `@tapis/tapis-typescript` package. (See [commit 37e7dfd line 3](https://github.com/tapis-project/tapis-typescript/commit/37e7dfd6cde7053f2bf68ce3ef89d4a0f43daedd#diff-ba58c530d0fa749acfe0dd0c8bb02fb3c404004d64f38d526ffc4607ad94865cL3)) 
 
@@ -88,13 +98,13 @@ You can now replace the temporary `file:` package reference for your service in 
 
 Finally, run `npm install` to update its `package-lock.json`. When all of these steps have done, you can push this commit to Github. 
 
-## 8. Publish `@tapis/tapis-typescript`
+## 9. Publish `@tapis/tapis-typescript`
 
 **This is not reversible.** 
 
 Publish the `@tapis/tapis-typescript` rollup package by running `npm publish --access public` from within the [`tapis-typescript` subdirectory](https://github.com/tapis-project/tapis-typescript/tree/main/tapis-typescript). You can view your [new published version on `npmjs.org`](https://www.npmjs.com/package/@tapis/tapis-typescript/v/0.0.5).
 
-## 9. Write sample code
+## 10. Write sample code
 
 The [`example`](https://github.com/tapis-project/tapis-typescript/tree/main/example) directory contains an example node project that uses `@tapis/tapis-typescript`. It must be updated to include sample code of your service.
 
@@ -113,6 +123,6 @@ Add a new `npm run` command for the service in [`example/package.json](https://g
 - `npm run build` to rebuild the `dist` folder (which is .gitignored)
 - `npm run <service>` to run the compiled example code
 
-## 10. Make a PR request
+## 11. Make a PR request
 
 Make a PR request for your new service branch. A reviewer should be able to pull your branch and run unit tests, e2e tests and example code.
