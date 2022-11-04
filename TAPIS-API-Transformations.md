@@ -77,3 +77,7 @@ No changes
 - Schema `NewTokenResponse` renamed to `Token`
 - Schema `RefreshTokenRequest` renamed to `ReqRefreshToken`
 - Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
+
+## Workflows
+
+No Changes
