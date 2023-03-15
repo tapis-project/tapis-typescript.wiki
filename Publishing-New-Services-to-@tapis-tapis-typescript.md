@@ -20,7 +20,7 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 
 The OpenAPI spec for each service is frequently updated. To insure that the generated service confirms to the latest spec, please do the following:
 
-- Copy of the contents of the API spec file from [the live docs](https://tapis-project.github.io/live-docs/) to the corresponding file in the [`tapis_openapi`](https://github.com/tapis-project/tapis-typescript/tree/main/tapis_openapi) directory. **Do not rename the file**. The service specification must be in the `<service_name>.yml` file.
+- Copy of the contents of the API spec file from [the live docs](https://tapis-project.github.io/live-docs/) to the `spec.yml` file in the  corresponding `services/<service_name>` directory. The service specification must be in the `<service_name>.yml` file.
 - Run the generator with `./generate.sh <service_name>`
 - Commit these changes to the repo
 - Rebuild the services locally for development with `./build-services.sh`. The built services will not be committed to the repo, but are important for developing unit tests, integration tests and example code.
