@@ -16,6 +16,9 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 10. Write sample code
 11. Make a PR request
 
+## 0. Build and run the tapis-typescript container locally
+
+From the tapis-typescript projects root directory, run `./build.sh` to build the container, the `./run.sh` to run it. This will install all libraries needed to make modifications to the package
 
 ## 1. Update the OpenAPI spec and service
 
