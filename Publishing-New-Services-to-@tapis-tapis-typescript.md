@@ -85,7 +85,7 @@ Before publishing the service, the version number in the generator configuration
 
 ### Setting the Generator Configuration Version Number
 
-All services should start at version `0.0.1`. This is done by setting the version number in the corresponding [`configs` file](https://github.com/tapis-project/tapis-typescript/tree/main/configs). **NPM does not allow republishing of a previously published version, nor does it allow reducing version numbers**.
+All services should start at version `0.0.1`. This is done by setting the version number in the corresponding [`configs` file](https://github.com/tapis-project/tapis-typescript/tree/main/services/files/configs.json). **NPM does not allow republishing of a previously published version, nor does it allow reducing version numbers**.
 
 ### Regenerating the Service
 
