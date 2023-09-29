@@ -18,7 +18,7 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 
 ## 0. Build and run the tapis-typescript container locally
 
-From the tapis-typescript projects root directory, run `./build.sh` to build the container, the `./run.sh` to run it.
+From the tapis-typescript projects root directory, run `./build.sh` to build the container, then `./run.sh` to run it.
 
 Once the container has started, run `npm install` to install the dependencies inside of the container
 
