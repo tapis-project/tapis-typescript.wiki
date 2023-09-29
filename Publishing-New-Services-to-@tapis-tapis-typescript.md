@@ -3,6 +3,7 @@
 Currently, services such as `@tapis/tapis-typescript-systems` must be published individually before they can be included in the main `@tapis/tapis-typescript` npm package. This document describes a general workflow for this process:
 
 0. Create an issue and branch
+0. Build and run the tapis-typescript container locally
 1. Update the OpenAPI spec and service
 2. Add the package to `@tapis/tapis-typescript` via file reference
 3. Add the service to `@tapis/tapis-typescript`
