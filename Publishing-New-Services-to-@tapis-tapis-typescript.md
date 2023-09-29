@@ -26,7 +26,7 @@ From the tapis-typescript projects root directory, run `./build.sh` to build the
 The OpenAPI spec for each service is frequently updated. To insure that the generated service confirms to the latest spec, please do the following:
 
 - Copy of the contents of the API spec file from [the live docs](https://tapis-project.github.io/live-docs/) to the `spec.yml` file in the  corresponding `services/<service_name>` directory.
-- Run the generator with `./generate.sh <service_name>`
+- From the project root directory, run the generator with `./generate.sh <service_name>`
 - Commit these changes to the repo
 - Rebuild the services locally for development with `./build-services.sh`. The built services will not be committed to the repo, but are important for developing unit tests, integration tests and example code.
 
