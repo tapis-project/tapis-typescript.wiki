@@ -42,6 +42,10 @@ No changes
 - **Removed type restrictions from Schema `UpdateMultipleItemCollection.properties.where.properties.sub_value.properties.value`. The generator does not properly create types that observe `oneOf`.**
 - Endpoints have had their response schemas expanded from `BasicResponse` discriminator with additional result property into new schemas following the naming pattern `Resp<Operation>'
 
+## Pods
+
+- All paths prefixed with `/v3`
+
 ## SK
 
 No changes
