@@ -18,9 +18,10 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 
 ## 0. Build and run the tapis-typescript container locally
 
-From the tapis-typescript projects root directory, run `./build.sh` to build the container, then `./run.sh` to run it.
+- From the tapis-typescript projects root directory, run `./build.sh` to build the container, then `./run.sh` to run it.
 
-Once the container has started, run `npm install` to install the dependencies inside of the container
+- Once the container has started, run `npm install` to install the dependencies inside of the container
+
 
 **NOTE:** Running the tapis-typescript container ensures that the dependencies required to modify this library do not make their way into your local environment
 
@@ -28,6 +29,8 @@ Once the container has started, run `npm install` to install the dependencies in
 
 The OpenAPI spec for each service is frequently updated. To insure that the generated service confirms to the latest spec, please do the following:
 
+- Create a directory for the service in the `services` directory. Ex. For the Files API: `services/files`
+- Add an empty `transformed_spec.yml` in the `services/<service_name>` directory
 - Copy of the contents of the API spec file from [the live docs](https://tapis-project.github.io/live-docs/) to the `spec.yml` file in the  corresponding `services/<service_name>` directory.
 - From the project root directory, run the generator with `./generate.sh <service_name>`
 - Commit these changes to the repo
