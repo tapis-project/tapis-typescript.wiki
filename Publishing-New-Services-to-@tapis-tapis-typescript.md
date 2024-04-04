@@ -4,7 +4,7 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 
 0. Create an issue and branch
 0. [Build and run the tapis-typescript container locally](#0-build-and-run-the-tapis-typescript-container-locally)
-1. Update the OpenAPI spec and service
+1. [Update the OpenAPI spec and service](1-update-the-openapi-spec-and-service)
 2. Add the package to `@tapis/tapis-typescript` via file reference
 3. Add the service to `@tapis/tapis-typescript`
 4. Write unit tests
