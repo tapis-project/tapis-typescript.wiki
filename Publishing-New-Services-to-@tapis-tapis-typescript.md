@@ -5,16 +5,16 @@ Currently, services such as `@tapis/tapis-typescript-systems` must be published 
 0. Create an issue and branch
 0. [Build and run the tapis-typescript container locally](#0-build-and-run-the-tapis-typescript-container-locally)
 1. [Update the OpenAPI spec and service](1-update-the-openapi-spec-and-service)
-2. Add the package to `@tapis/tapis-typescript` via file reference
-3. Add the service to `@tapis/tapis-typescript`
-4. Write unit tests
-5. Write end to end tests
-6. Prepare the service for publication
-7. Publish the service to npm
-8. Change the `@tapis/tapis-typescript` file reference to an npm package reference
-9. Publish `@tapis/tapis-typescript`
-10. Write sample code
-11. Make a PR request
+2. [Add the package to `@tapis/tapis-typescript` via file reference](2-add-the-package-to-tapis-tapis-typescript-via-file-reference)
+3. [Add the service to `@tapis/tapis-typescript`](3-add-the-service-to-tapis-tapis-typescript)
+4. [Write unit tests](4-write-unit-tests)
+5. [Write end to end tests](5-write-end-to-end-tests)
+6. [Prepare the service for publication](6-prepare-the-service-for-publication)
+7. [Publish the service to npm](7-publish-the-service-to-npm)
+8. [Change the `@tapis/tapis-typescript` file reference to an npm package reference](8-change-to-the-tapis-tapis-typescript-file-reference-to-an-npm-package-reference)
+9. [Publish `@tapis/tapis-typescript`](9-publish-tapis-tapis-typescript)
+10. [Write sample code](10-write-sample-code)
+11. [Make a PR request](11-make-a-pr-request)
 
 ## 0. Build and run the tapis-typescript container locally
 
